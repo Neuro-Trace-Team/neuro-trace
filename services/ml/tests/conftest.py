@@ -24,7 +24,7 @@ os.environ.setdefault(
 def shipped_predictor():
     if not MODEL_PATH.exists():
         pytest.skip("model artifact not available")
-    p = SklearnPredictor(str(MODEL_PATH), require_feature_names=True, cqr_base_path=MODELS / "cqr_lgbm_a20_v3_2026-11-22")
+    p = SklearnPredictor(str(MODEL_PATH), require_feature_names=True, cqr_base_path=MODELS / "cqr_lgbm_a10_v3_2026-11-29")
     p.load_model()
     return p
 
