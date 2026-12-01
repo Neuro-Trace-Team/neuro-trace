@@ -1,16 +1,13 @@
 {
-  "trained_at": "2026-11-22T15:21:11+00:00",
+  "trained_at": "2026-11-29T22:15:04+00:00",
   "feature_cols": [
     "baseline_paf",
     "sustained_paf_change",
     "early_paf_change",
     "sustained_paf",
     "early_paf",
-    "lep_p2_cz_latency_ms",
     "lep_peak_p2_cz_latency_ms",
-    "lep_n1_latency_ms",
     "lep_peak_n1_latency_ms",
-    "lep_n2_cz_latency_ms",
     "lep_peak_n2_cz_latency_ms",
     "tfr_high_gamma_150_350ms_cz_db",
     "tfr_high_gamma_150_350ms_central_roi_db",
@@ -37,13 +34,9 @@
     "tfr_alpha_300_1000ms_cz_db",
     "tfr_alpha_300_1000ms_central_roi_db",
     "early_permutation_entropy_change",
-    "lep_n1_amplitude_uv",
     "lep_peak_n1_amplitude_uv",
-    "lep_n2_cz_amplitude_uv",
     "lep_peak_n2_cz_amplitude_uv",
-    "lep_n2_p2_cz_amplitude_uv",
     "lep_peak_n2_p2_cz_amplitude_uv",
-    "lep_p2_cz_amplitude_uv",
     "lep_peak_p2_cz_amplitude_uv",
     "tfr_delta_100_800ms_cz_db",
     "tfr_delta_100_800ms_central_roi_db",
@@ -111,7 +104,7 @@
   },
   "usage": "pipe = joblib.load(path); pred = pipe.predict(df[list(pipe.feature_names_in_)])  # 0..out_max, see to_rating()",
   "role": "lower_quantile",
-  "quantile": 0.1,
+  "quantile": 0.05,
   "features_file": "features\\default.txt",
   "out_max": 10,
   "rating_scale": {
@@ -129,5 +122,5 @@
     ]
   },
   "preproc_version": "v3",
-  "target_version": "2026-11-22"
+  "target_version": "2026-11-29"
 }

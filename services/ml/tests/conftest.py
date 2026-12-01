@@ -11,7 +11,7 @@ import pytest
 from sklearn.linear_model import Ridge
 
 MODELS = Path(__file__).parents[1] / "models"
-MODEL_PATH = MODELS / "lgbm_v3_2026-11-22.joblib"
+MODEL_PATH = MODELS / "lgbm_v3_2026-11-29.joblib"
 TEST_FEATURES = [f"f{i}" for i in range(5)]
 
 
