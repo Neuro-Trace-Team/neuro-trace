@@ -139,8 +139,8 @@ Artifacts live in `models/` and are stored with **Git LFS**. A checkout without 
 
 | File | Purpose |
 |---|---|
-| `lgbm_v3_2026-11-22.joblib` | The point model. A bare scikit-learn-compatible estimator, **fitted on a DataFrame** so it records `feature_names_in_` |
-| `lgbm_v3_2026-11-22.json` | Optional sidecar with the same base name. Selected keys (version, target, `preproc_version`, `target_version`) are shown in `/info` |
+| `lgbm_v3_2026-11-29.joblib` | The point model. A bare scikit-learn-compatible estimator, **fitted on a DataFrame** so it records `feature_names_in_` |
+| `lgbm_v3_2026-11-29.json` | Optional sidecar with the same base name. Selected keys (version, target, `preproc_version`, `target_version`) are shown in `/info` |
 
 `MODEL_PATH` selects the model. The feature list is **read from the model itself**, so there is no list to maintain in code. Startup fails if the file is missing, is an LFS pointer, has no `predict`, or records no feature names.
 
