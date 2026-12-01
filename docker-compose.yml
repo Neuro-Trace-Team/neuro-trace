@@ -114,8 +114,8 @@ services:
       RABBITMQ_PENDING_ANALYSIS_QUEUE: ${PENDING_ANALYSIS_QUEUE_NAME}
       RABBITMQ_COMPLETED_ANALYSIS_QUEUE: ${COMPLETED_ANALYSIS_QUEUE_NAME}
       
-      MODEL_PATH: /app/models/lgbm_v3_2026-11-22.joblib
-      CQR_BASE_PATH: /app/models/cqr_lgbm_a20_v3_2026-11-22
+      MODEL_PATH: /app/models/lgbm_v3_2026-11-29.joblib
+      CQR_BASE_PATH: /app/models/cqr_lgbm_a10_v3_2026-11-29
 
     depends_on:
       rabbitmq:

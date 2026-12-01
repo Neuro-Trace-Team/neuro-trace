@@ -25,7 +25,7 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("COMPLETED_ANALYSIS_QUEUE_NAME", "RABBITMQ_COMPLETED_ANALYSIS_QUEUE"),
     )
 
-    model_path: str = Field(default="/app/models/lgbm_v3_2026-11-22.joblib", validation_alias="MODEL_PATH")
+    model_path: str = Field(default="/app/models/lgbm_v3_2026-11-29.joblib", validation_alias="MODEL_PATH")
     cqr_base_path: str | None = Field(default=None, validation_alias="CQR_BASE_PATH")
     
     database_url: str = Field(validation_alias="MODEL_DB_URL")
