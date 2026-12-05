@@ -139,8 +139,8 @@ Artifacts live in `models/` and are stored with **Git LFS**. A checkout without 
 
 | File | Purpose |
 |---|---|
-| `lgbm_v3_2026-11-22.joblib` | The point model. A bare scikit-learn-compatible estimator, **fitted on a DataFrame** so it records `feature_names_in_` |
-| `lgbm_v3_2026-11-22.json` | Optional sidecar with the same base name. Selected keys (version, target, `preproc_version`, `target_version`) are shown in `/info` |
+| `lgbm_v3_2026-11-29.joblib` | The point model. A bare scikit-learn-compatible estimator, **fitted on a DataFrame** so it records `feature_names_in_` |
+| `lgbm_v3_2026-11-29.json` | Optional sidecar with the same base name. Selected keys (version, target, `preproc_version`, `target_version`) are shown in `/info` |
 
 `MODEL_PATH` selects the model. The feature list is **read from the model itself**, so there is no list to maintain in code. Startup fails if the file is missing, is an LFS pointer, has no `predict`, or records no feature names.
 
@@ -164,9 +164,9 @@ When features had to be imputed, the score is multiplied by the share of feature
 Set `CQR_BASE_PATH` to the shared prefix of a CQR export, without the suffix:
 
 ```
-cqr_lgbm_a20_v3_2026-11-22_lo.joblib        lower-quantile model
-cqr_lgbm_a20_v3_2026-11-22_hi.joblib        upper-quantile model
-cqr_lgbm_a20_v3_2026-11-22_interval.json    qhat, alpha, out_max, optional width_quantiles
+cqr_lgbm_a10_v3_2026-11-22_lo.joblib        lower-quantile model
+cqr_lgbm_a10_v3_2026-11-22_hi.joblib        upper-quantile model
+cqr_lgbm_a10_v3_2026-11-22_interval.json    qhat, alpha, out_max, optional width_quantiles
 ```
 
 Unset `CQR_BASE_PATH` to switch confidence off for a regressor. At startup the service checks that both quantile models were trained on the same features, in the same order, as the point model, and that `preproc_version` and `target_version` agree wherever both sides define them. A mismatch stops the service from starting, so retrain the models together.
