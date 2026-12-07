@@ -97,6 +97,7 @@ def test_predict_with_dict_features():
         **no_confidence()
     }
 
+
 def test_predict_with_list_1d_features():
     predictor = SklearnPredictor()
     predictor.model = DummyModelWithProba()
@@ -109,6 +110,7 @@ def test_predict_with_list_1d_features():
         "probabilities": [[0.2, 0.8]], 
         **no_confidence()
     }
+
 
 def test_predict_with_list_2d_features():
     predictor = SklearnPredictor()
@@ -123,6 +125,7 @@ def test_predict_with_list_2d_features():
         **no_confidence(rows=2)
     }
 
+
 def test_predict_without_predict_proba():
     predictor = SklearnPredictor()
     predictor.model = DummyModelNoProba()
@@ -135,6 +138,7 @@ def test_predict_without_predict_proba():
         "probabilities": None, 
         **no_confidence()
     }
+
 
 @pytest.mark.parametrize("features, rows", [
     ([1.0, 2.0], 1),
@@ -151,6 +155,7 @@ def test_output_has_one_entry_per_input_row(features, rows):
     assert len(result["prediction"]) == rows
     assert len(result["probabilities"]) == rows
     assert len(result["imputed_features"]) == rows
+
 
 class RecordingModel:
     """Captures the DataFrame it receives."""
@@ -211,6 +216,7 @@ class NamedModel(DummyModelWithProba):
             self.feature_names_in_ = np.array(names, dtype=object)
         if n is not None:
             self.n_features_in_ = n
+
 
 def test_load_adopts_feature_names_from_model_when_not_configured(load_with):
     p = load_with(NamedModel(names=["a", "b"]))
