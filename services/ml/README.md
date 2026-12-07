@@ -264,13 +264,9 @@ tests/
 
 Dependencies point inward: `domain` imports nothing from the other layers, and the handler receives its predictor, session factory, publisher and repository factory by injection.
 
-## Operationa notes
-
 ## Operational notes
  
-- **Rejected messages are dropped.** There is no dead-letter exchange, so a permanently rejected message is gone after the error is logged. Add a DLX to the pending queue if you need to inspect or replay them. Every service that declares that queue must use the same arguments.
+- **Rejected messages are dropped.** There is no dead-letter exchange, so a permanently rejected message is gone after the error is logged. A DLX should be added to the pending queue if one needs to inspect or replay them. Every service that declares that queue must use the same arguments.
 - **Transient failures retry without a limit**, with a 5 s pause, and they block the queue while they last.
 - **Queue declarations must match across services.** All of them declare the queues as `durable=True` without extra arguments. A mismatch makes RabbitMQ close the channel with `PRECONDITION_FAILED`.
 - **An examination cannot be re-analysed under the same id.** The first stored row for each `(examination_id, event_time_s)` wins, and later duplicates are ignored, with a warning if they conflict. Re-running needs a new examination id.
-- **Watch the share of invalid analyses.** A broken model or an upstream change shows up as a surge of invalid rows, not as errors. The `ERROR` and `WARNING` logs from the handler are the signal.
-- **Do not expose `/info` or `/connections` publicly without thinking it through.** They are unauthenticated, like the health probes.

@@ -137,7 +137,7 @@ Each service has its own dependencies, Dockerfile, and tests. Follow its README 
 - [Project report](report_base.md)
 - [Continuous integration workflow](.github/workflows/ci.yml)
 
-The first run may take a few minutes while Docker downloads images and builds the application. Open the web app at [http://localhost:3000](http://localhost:3000). The API is available at [http://localhost:8080](http://localhost:8080).
+## Authors
 
 - Filip Andrasz
 - Dominik Gabiś
